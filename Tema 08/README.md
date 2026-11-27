@@ -1,17 +1,8 @@
 # Tarea 8 · Formulario de inscripción
 
-**Autor:** [Tu nombre y apellidos] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
+**Autor:** Miguel Ángel Fernández Vega · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
-> **Plantilla de la tarea 8.** Cómo usarla:
->
-> 1. Copia esta carpeta en tu repositorio de DWEC y cámbiale el nombre a `tema08`.
-> 2. Esta vez el formulario lo maquetas tú: `index.html` solo trae el primer campo, «nombre», como modelo. Los `id` que usa el JavaScript están en el enunciado.
-> 3. `js/app.js` trae `mostrarError()` hecha y el resto con `TODO`; `js/recibido.js`, la lectura de un dato como modelo.
-> 4. Flechas en los callbacks y, dentro de ellos, `e.target` en vez de `this`. Nada de `alert()`.
-> 5. Sustituye las imágenes de `capturas/` por las tuyas, **con el mismo nombre**.
-> 6. Todo lo que va entre [corchetes] es un hueco: cámbialo por lo tuyo. Al terminar, borra este aviso.
-
-[Una o dos líneas: qué hay en esta carpeta y cómo se ve. Por ejemplo: abrir la carpeta en VS Code, pulsar **Go Live** y probar el formulario con la consola abierta (F12).]
+Formulario de inscripción a las «Jornadas de Desarrollo Web 2026» (`index.html`) y una segunda página, `recibido.html`, que muestra lo que llega por GET. Para probarlo: abrir la carpeta en VS Code, pulsar **Go Live** y usar el formulario con la consola abierta (F12).
 
 ## Capturas
 
@@ -19,40 +10,43 @@
 
 <img src="capturas/a-pagina.png" alt="El formulario vacío con mi nombre en la navbar" width="600">
 
-[Tu nombre y el formulario completo, con sus dos fieldset.]
+El formulario completo, con mi nombre en la navbar y sus dos `fieldset`: «Tus datos» y «Tu inscripción».
 
 ### b) Ejercicio 2: el mensaje del navegador
 
 <img src="capturas/b-ej2-navegador.png" alt="El mensaje del navegador sobre un campo" width="600">
 
-[Qué campo falla y qué dice el navegador. Qué pasó al quitar un required desde F12 y por qué hay que validar también en el servidor.]
+Con los campos vacíos, el navegador bloquea el envío y avisa en el primer campo obligatorio con su propio mensaje. Al quitar el `required` desde F12 y enviar, el formulario se envió igual con el campo vacío: la validación del navegador vive en mi equipo y se puede saltar, por eso el servidor tiene que validar siempre.
 
 ### c) Ejercicio 3: lo que llega por GET
 
 <img src="capturas/c-ej3-recibido.png" alt="recibido.html con los datos en la URL y en una tabla" width="600">
 
-[Con la barra de direcciones a la vista. Qué viaja en la URL, qué campo no llega y por qué nunca mandarías una contraseña por GET.]
+En la barra de direcciones se ve la URL con el `?` y los pares `name=valor` separados por `&`; las tildes y los espacios van codificados (`%C3%AD`). Solo viajan los campos con `name`: «Repite el correo» no llega porque `email2` no tiene `name`, y la casilla de condiciones solo llega si está marcada. Una contraseña nunca se manda por GET porque quedaría visible en la barra de direcciones, el historial y los registros del servidor.
 
 ### d) Ejercicio 4: los errores, junto a cada campo
 
 ![Los errores debajo de cada campo](capturas/d-ej4-errores.png)
 
-[Al menos cuatro errores distintos y de dónde sale cada mensaje.]
+Cada error aparece debajo de su campo con las clases de Bootstrap. El texto lo decide `mensajeDe()` según `validity`: `valueMissing` usa el objeto `OBLIGATORIOS`, `typeMismatch` avisa de un correo mal escrito, `tooShort` pide un mínimo de caracteres, `patternMismatch` y los de rango usan el `title` del campo, y `customError` muestra el mensaje de `setCustomValidity`.
 
 ### e) Ejercicios 5 y 6: eventos y resumen
 
 <img src="capturas/e-ej5-ej6.png" alt="El contador, el nivel, los correos que no coinciden y el resumen" width="600">
 
-[El contador y el nivel después de escribir, el error de los correos y el resumen de FormData.]
+El contador de caracteres y el nivel se actualizan en directo con el evento `input`. Los dos correos distintos muestran «Los dos correos no coinciden.» (con `setCustomValidity`) y el resumen, sacado con `new FormData(form)`, lista los datos que se enviarían.
 
 ## Reflexión
 
-[De 5 a 8 líneas: ¿qué ganas validando con JavaScript en vez de dejarlo al navegador? ¿Por qué ni una ni otra bastan sin validar también en el servidor? ¿Qué pasa con `this` si el manejador del submit es una flecha?]
+Validar con JavaScript me permite decidir cómo y cuándo se enseña el error: un mensaje propio junto a cada campo, con las clases de Bootstrap, en lugar de la burbuja del navegador, que cambia de un navegador a otro. También puedo reaccionar en directo, haciendo que el error desaparezca al corregir, y comprobar cosas que HTML no sabe, como que dos correos coincidan. Aun así, ni la validación del navegador ni la de JavaScript bastan: las dos se ejecutan en el equipo del usuario y cualquiera puede saltárselas quitando un `required` con F12, desactivando JavaScript o enviando la petición a mano. Por eso el servidor tiene que volver a validar siempre. Si el manejador del `submit` es una flecha, `this` no es el formulario sino `window`, porque las flechas no tienen `this` propio; por eso uso `e.target`.
 
 ## Fuentes
 
-- [Título de la página](https://enlace-a-la-fuente)
+- [Validación de restricciones (MDN)](https://developer.mozilla.org/es/docs/Web/HTML/Constraint_validation)
+- [URLSearchParams (MDN)](https://developer.mozilla.org/es/docs/Web/API/URLSearchParams)
+- [FormData (MDN)](https://developer.mozilla.org/es/docs/Web/API/FormData)
+- [Validación de formularios en Bootstrap 5.3](https://getbootstrap.com/docs/5.3/forms/validation/)
 
 ## Uso de IA
 
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+He usado Claude (Anthropic) para ayudarme a completar los `TODO` de `app.js` y `recibido.js`, para rellenar `index.html` y `recibido.html` siguiendo el enunciado y para redactar un borrador de este README. Después lo he leído, lo he probado en el navegador con la consola abierta y he adaptado los textos a mis capturas.
