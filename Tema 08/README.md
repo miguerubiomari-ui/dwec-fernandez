@@ -8,13 +8,13 @@ Formulario de inscripción a las «Jornadas de Desarrollo Web 2026» (`index.htm
 
 ### a) La página recién cargada
 
-<img src="capturas/a-pagina.png" alt="El formulario vacío con mi nombre en la navbar" width="600">
+<img src="capturas/captura1.png" alt="El formulario vacío con mi nombre en la navbar" width="600">
 
 El formulario completo, con mi nombre en la navbar y sus dos `fieldset`: «Tus datos» y «Tu inscripción».
 
 ### b) Ejercicio 2: el mensaje del navegador
 
-<img src="capturas/b-ej2-navegador.png" alt="El mensaje del navegador sobre un campo" width="600">
+<img src="capturas/captura2.png" alt="El mensaje del navegador sobre un campo" width="600">
 
 Con los campos vacíos, el navegador bloquea el envío y avisa en el primer campo obligatorio con su propio mensaje. Al quitar el `required` desde F12 y enviar, el formulario se envió igual con el campo vacío: la validación del navegador vive en mi equipo y se puede saltar, por eso el servidor tiene que validar siempre.
 
