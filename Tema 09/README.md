@@ -10,48 +10,43 @@ Laboratorio con seis ejercicios sobre eventos, expresiones regulares y cookies. 
 
 <img src="capturas/a-pagina.png" alt="La página recién cargada con mi nombre en la navbar" width="600">
 
-La página al cargar, con mi nombre en la navbar, las tarjetas de los ejercicios y sin preferencias guardadas.
+La página al cargar, con mi nombre en la navbar y sin preferencias guardadas.
 
 ### b) Ejercicios 1 y 2: formas de enganchar un evento y teclado
 
 <img src="capturas/b-ej1-ej2.png" alt="El registro de los cuatro botones y las teclas pulsadas" width="600">
 
-El registro tras pulsar los cuatro botones y una tecla con Mayús.
-
-[Tu explicación: ¿por qué .onclick escribe una línea y addEventListener dos? ¿Qué diferencia hay entre e.key y e.code? ¿Qué hace preventDefault() en la casilla de las cifras?]
+Con `.onclick` sale una línea porque es una propiedad que solo guarda una función: la segunda sustituye a la primera. `addEventListener` acumula las dos y salen dos líneas. `e.key` es el carácter escrito (`A`) y `e.code` la tecla física (`KeyA`). En la casilla de cifras, `preventDefault()` impide que se escriba el carácter.
 
 ### c) Ejercicios 3 y 4: captura, burbujeo y delegación
 
 <img src="capturas/c-ej3-ej4.png" alt="El orden de los manejadores al pulsar en interior y la lista de ideas" width="600">
 
-Un clic en «interior» con los dos interruptores activados y una idea nueva tachada.
-
-[Tu explicación: el orden de las líneas, la diferencia entre target y currentTarget, y por qué las ideas nuevas responden sin manejador propio.]
+Primero va la captura (exterior, medio, interior) y después el burbujeo (interior, medio), donde `stopPropagation()` lo detiene. `target` es la caja pulsada y `currentTarget` la que está atendiendo el evento. Las ideas nuevas responden porque el manejador está en la lista y el clic sube hasta ella.
 
 ### d) Ejercicio 5: expresiones regulares
 
 <img src="capturas/d-ej5-regex.png" alt="Los cinco campos comprobados y el texto con los teléfonos ocultos" width="600">
 
-Los cinco campos comprobados y el texto con los teléfonos ocultos.
-
-[Tu explicación: por qué falla cada campo incorrecto, para qué sirven ^ y $, y qué pasa si quitas la g.]
+`53000` falla porque las provincias llegan hasta la 52, y `1234 ABC` porque la A es una vocal. `^` y `$` obligan a que todo el texto cumpla la expresión. Sin la `g` solo se ocultaría el primer teléfono y se contaría uno.
 
 ### e) Ejercicio 6: preferencias en cookies
 
 <img src="capturas/e-ej6-cookies.png" alt="La página en tema oscuro con el saludo leído de las cookies" width="600">
 
-La página en tema oscuro después de recargar, con el saludo leído de las cookies.
-
-[Tu explicación: qué hay en document.cookie, qué significa cada atributo de las cookies y cómo se borran.]
+En `document.cookie` están `nombre` y `tema`. `max-age` es la duración en segundos (30 días), `path=/` la hace válida en todo el sitio y `SameSite=Lax` limita su envío desde otros sitios. Se borran escribiéndolas con `max-age=0` y el mismo `path`.
 
 ## Reflexión
 
-[De 5 a 8 líneas: ¿qué tiene que ver el burbujeo con la delegación y qué ganas con ella? ¿Por qué comprobar un formato en el navegador no basta? ¿Qué guardarías en una cookie y qué no guardarías nunca?]
+La delegación se apoya en el burbujeo: el evento sube desde el elemento pulsado hasta su contenedor, así que basta un manejador en el padre. Se escribe menos código y funciona también con los elementos creados después. Validar en el navegador ayuda al usuario, pero no basta, porque se puede saltar desde la consola o enviando la petición directamente: el servidor tiene que volver a comprobarlo. En una cookie guardaría preferencias, como el tema o el nombre. Nunca guardaría contraseñas ni datos bancarios.
 
 ## Fuentes
 
-- [Título de la página que hayas consultado](https://enlace)
+- [MDN: addEventListener](https://developer.mozilla.org/es/docs/Web/API/EventTarget/addEventListener)
+- [MDN: Event bubbling](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling)
+- [MDN: Expresiones regulares](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Regular_expressions)
+- [MDN: document.cookie](https://developer.mozilla.org/es/docs/Web/API/Document/cookie)
 
 ## Uso de IA
 
-He usado Claude para completar el código de app.js y los huecos de index.html, entender errores y preparar la estructura del README. Después he [lo que hayas hecho tú].
+He usado Claude para ayudarme completar el código, entender errores y redactar las explicaciones de este README. Después he probado cada ejercicio en el navegador.
